@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#FFFFFF" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>'27 붉은양띠맘 NY/NJ | 예비맘 구매 목록 · NJ 출산휴가 · 트럼프 어카운트</title>
-  <meta name="description" content="'27 붉은양띠맘 뉴욕/뉴저지 육아 정보 허브: 예비맘 첫 달 구매 목록 가이드, 2026·2027 NJ 출산휴가 계산기, IRS §530A 트럼프 어카운트 계산기" />
+  <title>'27 붉은양띠맘 NY/NJ | 구매 목록 · NJ 출산휴가 · 트럼프·529 · 초점책</title>
+  <meta name="description" content="'27 붉은양띠맘 뉴욕/뉴저지 육아 정보 허브: 예비맘 첫 달 구매 목록 가이드, 2026·2027 NJ 출산휴가 계산기, 트럼프 어카운트 vs 529 비교 계산기, 신생아 초점책 메이커" />
   <meta property="og:title" content="'27 붉은양띠맘 NY/NJ | 뉴욕·뉴저지 예비맘 육아 가이드" />
-  <meta property="og:description" content="예비맘 첫 달 구매 목록 체크리스트 · 뉴저지 출산휴가 계산기 · 트럼프 어카운트 복리 계산기" />
+  <meta property="og:description" content="예비맘 첫 달 구매 목록 · 뉴저지 출산휴가 · 트럼프·529 비교 · 신생아 초점책 메이커" />
   <meta property="og:image" content="assets/red-sheep-nynj.jpg" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="assets/red-sheep-icon.png" />
@@ -78,6 +78,18 @@
             data-tab="trump-account"
           >
             <span>트럼프 · 529</span>
+          </button>
+
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            id="tab-btn-focus-book"
+            aria-selected="false"
+            aria-controls="panel-focus-book"
+            data-tab="focus-book"
+          >
+            <span>초점책</span>
           </button>
         </nav>
 
@@ -160,6 +172,20 @@
             </div>
             <span class="hm-arrow" aria-hidden="true">→</span>
           </button>
+
+          <button type="button" class="home-menu-card hm-card-purple" data-go-tab="focus-book">
+            <div class="hm-icon hm-icon-purple" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+              </svg>
+            </div>
+            <div class="hm-body">
+              <h2>신생아 초점책</h2>
+              <p>흑백·컬러 맞춤 제작 · PDF 인쇄 · 폰 뷰어</p>
+            </div>
+            <span class="hm-arrow" aria-hidden="true">→</span>
+          </button>
         </div>
       </div>
     </section>
@@ -187,72 +213,60 @@
           <div class="hr-alert-body">
             <span class="hr-alert-kicker">필독 안내</span>
             <strong>아래 정보는 참고용이며, 가장 정확한 기준은 반드시 회사 HR에 문의해 주세요!</strong>
-            <p>
-              회사마다 자체 사설 보험(Private Plan), 급여 보전(Top-up), 유급휴가·병가 병행 규정이 모두 다르므로
-              실제 출산휴가 신청 전 회사 HR과 최종 확인하시는 것이 가장 정확합니다.
-            </p>
+            <p>회사마다 자체 보험(Private Plan)이나 급여 보전(Top-up) 규정이 다르므로 신청 전 HR 확인이 가장 정확해요.</p>
           </div>
         </div>
 
-        <!-- Clean Page Intro Sheet -->
-        <div class="card hero-sheet">
+        <!-- 30-Second Beginner Visual Summary Sheet -->
+        <div class="card hero-sheet nj-easy-hero">
           <div class="hero-tags">
             <span class="chip-tag chip-accent">2026·2027 기준</span>
-            <span class="chip-tag chip-gray">NJFLA 2026.07 개정 반영</span>
+            <span class="chip-tag chip-gray">처음 보는 분을 위한 30초 요약</span>
           </div>
-          <h1>뉴저지 출산·육아 휴가 가이드</h1>
-          <p class="hero-desc">
-            <strong>급여 제도(TDI·FLI)</strong>와 <strong>고용 보장(FMLA·NJFLA)</strong>을 나눠 이해하면
-            출산 산모 최대 <strong>22~24주</strong>, 배우자 최대 <strong>12주</strong>의 유급 휴직을 빈틈없이 계획할 수 있어요.
-          </p>
+          <h1>뉴저지 출산휴가, 딱 2단계만 알면 끝!</h1>
 
-          <div class="summary-strip">
-            <div class="summary-cell">
-              <span class="metric-label">급여 대체율</span>
-              <strong class="metric-value">주급의 85%</strong>
+          <!-- Visual Formula: Recovery + Bonding -->
+          <div class="nj-formula">
+            <div class="nj-f-step nj-f-tdi">
+              <span class="nj-f-tag">1단계 · 몸조리 (TDI)</span>
+              <strong>출산 전 4주 + 후 6~8주</strong>
+              <small>자연분만 10주 · 제왕절개 12주 (엄마)</small>
             </div>
-            <div class="summary-cell">
-              <span class="metric-label">2026 주간 상한</span>
-              <strong class="metric-value text-accent">$1,119</strong>
+            <span class="nj-f-plus" aria-hidden="true">+</span>
+            <div class="nj-f-step nj-f-fli">
+              <span class="nj-f-tag">2단계 · 아기 돌봄 (FLI)</span>
+              <strong>연속 최대 12주</strong>
+              <small>엄마 이어서 사용 · 아빠도 12주 가능</small>
             </div>
-            <div class="summary-cell">
-              <span class="metric-label">2027 주간 상한</span>
-              <strong class="metric-value text-accent">$1,158</strong>
-            </div>
-            <div class="summary-cell">
-              <span class="metric-label">NJFLA 개정 기준</span>
-              <strong class="metric-value">15인+ · 3개월</strong>
+            <span class="nj-f-eq" aria-hidden="true">=</span>
+            <div class="nj-f-total">
+              <span>총 유급 휴직</span>
+              <strong>엄마 22~24주</strong>
+              <small>아빠 최대 12주</small>
             </div>
           </div>
-        </div>
 
-        <!-- Quick In-Tab Section Jump Bar -->
-        <nav class="quick-jump" aria-label="뉴저지 육아 휴직 빠른 이동">
-          <a href="#nj-calc-section" class="jump-pill">수령액 계산기</a>
-          <a href="#nj-programs-section" class="jump-pill">4대 핵심 제도</a>
-          <a href="#nj-rates-section" class="jump-pill">2026·27 기준표</a>
-          <a href="#nj-tax-section" class="jump-pill">세금 처리</a>
-          <a href="#nj-checklist-section" class="jump-pill">신청 체크리스트</a>
-        </nav>
-
-        <!-- Commuter Notice -->
-        <div class="notice-banner notice-amber">
-          <div class="notice-dot" aria-hidden="true">!</div>
-          <div class="notice-body">
-            <strong>뉴저지 거주 vs 뉴저지 근무, 꼭 확인하세요</strong>
-            <p>
-              NJ TDI·FLI는 <strong>거주지가 아니라 근무지(세금 공제 주)</strong> 기준입니다.
-              뉴저지에 살더라도 뉴욕(NYC) 직장에 다니며 뉴욕 세금을 낸다면 NY DBL &amp; NY PFL을 신청해야 해요.
-              급여명세서에 <code>NJ SUI/SDI/FLI</code> 공제가 있는지 먼저 확인해 보세요.
-            </p>
+          <!-- 3 Plain-Korean Key Points -->
+          <div class="nj-key-points">
+            <div class="nj-kp-item">
+              <strong>얼마 받나요?</strong>
+              <span>주급의 85% (2026년 주 최대 <strong>$1,119</strong> · 2027년 <strong>$1,158</strong>)</span>
+            </div>
+            <div class="nj-kp-item">
+              <strong>뉴저지 거주 vs 근무?</strong>
+              <span><strong>근무지(세금 공제 주)</strong> 기준이에요. 급여명세서에 <code>NJ SDI/FLI</code>가 있어야 신청 가능해요. (뉴욕 근무 시 NY 제도)</span>
+            </div>
+            <div class="nj-kp-item">
+              <strong>자리는 지켜지나요?</strong>
+              <span>돈 받는 보험(TDI·FLI)과 별개로 고용 보장법(FMLA·NJFLA)을 함께 써서 복직 권리를 지켜요.</span>
+            </div>
           </div>
         </div>
 
-        <!-- Interactive NJ Parental Leave Calculator -->
+        <!-- Streamlined Beginner-Friendly Calculator -->
         <section id="nj-calc-section" class="section-block scroll-target" aria-labelledby="nj-calc-heading">
           <div class="section-header">
-            <h2 id="nj-calc-heading">내 예상 수령액과 휴직 일정 계산하기</h2>
-            <p>청구 연도, 휴직 유형, 연봉, 예정일을 입력하면 예상 금액과 주요 날짜가 바로 계산됩니다.</p>
+            <h2 id="nj-calc-heading">내 수령액 &amp; 일정 바로 계산하기</h2>
           </div>
 
           <!-- Mobile Sticky Live Result Summary Bar -->
@@ -260,22 +274,22 @@
             <div class="msr-metrics">
               <div class="msr-item">
                 <span class="msr-label">주간 수령액</span>
-                <strong class="msr-val" id="nj-msr-weekly">$1,158</strong>
+                <strong class="msr-val" id="nj-msr-weekly">$1,119/주</strong>
               </div>
               <div class="msr-divider" aria-hidden="true"></div>
               <div class="msr-item">
                 <span class="msr-label" id="nj-msr-total-label">실수령 예상 (22주)</span>
-                <strong class="msr-val msr-accent" id="nj-msr-total">$22,928</strong>
+                <strong class="msr-val msr-accent" id="nj-msr-total">$22,156</strong>
               </div>
             </div>
             <button type="button" class="msr-jump-btn" data-scroll-to="nj-results-anchor">결과 보기</button>
           </div>
 
           <div class="calc-grid">
-            <!-- Left: Inputs -->
+            <!-- Left: Clean Essential Inputs -->
             <div class="card calc-controls">
               <div class="control-group">
-                <label class="control-label">청구 시작 연도</label>
+                <label class="control-label">휴직 시작 연도</label>
                 <div class="segmented-control" id="nj-year-group" role="group" aria-label="청구 연도 선택">
                   <button type="button" class="seg-btn active" data-year="2026">2026년 ($1,119/주)</button>
                   <button type="button" class="seg-btn" data-year="2027">2027년 ($1,158/주)</button>
@@ -283,19 +297,19 @@
               </div>
 
               <div class="control-group">
-                <label class="control-label">휴직 유형</label>
+                <label class="control-label">누가 쉬나요?</label>
                 <div class="scenario-grid" id="nj-scenario-group" role="group" aria-label="휴직 유형 선택">
                   <button type="button" class="scenario-btn active" data-scenario="vaginal">
-                    <strong>출산 산모 (자연분만)</strong>
-                    <span>TDI 10주 + FLI 12주 = 22주</span>
+                    <strong>엄마 · 자연분만</strong>
+                    <span>총 22주 (회복 10주 + 육아 12주)</span>
                   </button>
                   <button type="button" class="scenario-btn" data-scenario="csection">
-                    <strong>출산 산모 (제왕절개)</strong>
-                    <span>TDI 12주 + FLI 12주 = 24주</span>
+                    <strong>엄마 · 제왕절개</strong>
+                    <span>총 24주 (회복 12주 + 육아 12주)</span>
                   </button>
                   <button type="button" class="scenario-btn" data-scenario="partner">
-                    <strong>배우자 · 입양 · 위탁</strong>
-                    <span>FLI 본딩 단독 12주</span>
+                    <strong>아빠 · 배우자</strong>
+                    <span>총 12주 (육아 본딩 휴직)</span>
                   </button>
                 </div>
               </div>
@@ -312,105 +326,95 @@
                 <input type="range" id="nj-salary-range" min="10000" max="200000" step="1000" value="90000" aria-label="세전 연봉 슬라이더" />
                 <div class="range-ticks">
                   <span>$10K</span>
-                  <span id="nj-cap-hint">상한 도달: ~$68,456</span>
+                  <span id="nj-cap-hint">최대 상한 도달: ~$68,456</span>
                   <span>$200K</span>
                 </div>
               </div>
 
-              <div class="two-col-inputs">
-                <div class="control-group" id="nj-tdi-weeks-wrap">
-                  <div class="label-row">
-                    <label class="control-label" for="nj-tdi-weeks">TDI 회복 기간</label>
-                    <span class="value-badge" id="nj-tdi-weeks-val">10주</span>
-                  </div>
-                  <input type="range" id="nj-tdi-weeks" min="4" max="26" step="1" value="10" />
-                  <span class="field-hint">전 4주 + 후 6주(자연)/8주(제왕), 최대 26주</span>
-                </div>
-
-                <div class="control-group">
-                  <div class="label-row">
-                    <label class="control-label" for="nj-fli-weeks">FLI 본딩 기간</label>
-                    <span class="value-badge" id="nj-fli-weeks-val">12주</span>
-                  </div>
-                  <input type="range" id="nj-fli-weeks" min="1" max="12" step="1" value="12" />
-                  <span class="field-hint">연속 최대 12주 (분할 시 최대 56일)</span>
-                </div>
-              </div>
-
               <div class="control-group">
-                <label class="control-label" for="nj-due-date" id="nj-date-label">출산 예정일 (일정 자동 계산)</label>
+                <label class="control-label" for="nj-due-date" id="nj-date-label">출산 예정일</label>
                 <input type="date" id="nj-due-date" class="date-input" />
-                <span class="field-hint" id="nj-date-hint">예정일을 입력하면 TDI 시작일, 신청 마감일, FLI 전환일, 복직일을 계산해요.</span>
               </div>
 
-              <label class="toggle-row">
-                <input type="checkbox" id="nj-withhold-tax" checked />
-                <span class="toggle-text">
-                  <strong>연방세 10% 자발적 원천징수 적용</strong>
-                  <small>NJ 주 소득세는 비과세(0%)지만 연방세는 과세 대상이에요.</small>
-                </span>
-                <span class="toggle-track" aria-hidden="true"></span>
-              </label>
+              <!-- Optional Advanced Tweaks (Hidden by Default for Zero Overwhelm!) -->
+              <details class="nj-adv-details">
+                <summary>기간 직접 조절 · 세금 옵션</summary>
+                <div class="nj-adv-body">
+                  <div class="control-group" id="nj-tdi-weeks-wrap">
+                    <div class="label-row">
+                      <label class="control-label" for="nj-tdi-weeks">몸조리 기간 (TDI)</label>
+                      <span class="value-badge" id="nj-tdi-weeks-val">10주</span>
+                    </div>
+                    <input type="range" id="nj-tdi-weeks" min="4" max="26" step="1" value="10" />
+                    <span class="field-hint">기본: 전 4주 + 후 6주(자연)/8주(제왕), 의사 소견 시 최대 26주</span>
+                  </div>
+
+                  <div class="control-group">
+                    <div class="label-row">
+                      <label class="control-label" for="nj-fli-weeks">육아 본딩 기간 (FLI)</label>
+                      <span class="value-badge" id="nj-fli-weeks-val">12주</span>
+                    </div>
+                    <input type="range" id="nj-fli-weeks" min="1" max="12" step="1" value="12" />
+                    <span class="field-hint">연속 최대 12주 (나눠 쓸 경우 최대 56일)</span>
+                  </div>
+
+                  <label class="toggle-row">
+                    <input type="checkbox" id="nj-withhold-tax" checked />
+                    <span class="toggle-text">
+                      <strong>연방세 10% 미리 공제 (원천징수)</strong>
+                      <small>NJ 주세는 $0(비과세), 연방세는 과세 대상이에요.</small>
+                    </span>
+                    <span class="toggle-track" aria-hidden="true"></span>
+                  </label>
+                </div>
+              </details>
 
               <div id="nj-eligibility-alert" class="inline-alert hidden" role="status"></div>
             </div>
 
-            <!-- Right: Live Results -->
+            <!-- Right: Live Clean Results -->
             <div class="calc-results scroll-target" id="nj-results-anchor">
               <div class="kpi-grid kpi-grid-2">
                 <div class="kpi-card kpi-primary">
-                  <span class="kpi-label">예상 주간 수령액</span>
+                  <span class="kpi-label" id="nj-res-net-label">총 실수령 예상 (연방세 10% 공제)</span>
+                  <strong class="kpi-value" id="nj-res-net">$22,156</strong>
+                  <span class="kpi-sub">NJ 주 소득세 $0 (비과세)</span>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">주간 수령액 (세전)</span>
                   <strong class="kpi-value" id="nj-res-weekly">$1,119</strong>
                   <span class="kpi-sub" id="nj-res-weekly-note">2026년 상한 적용</span>
                 </div>
                 <div class="kpi-card">
-                  <span class="kpi-label">총 유급 휴직 기간</span>
+                  <span class="kpi-label">총 유급 기간</span>
                   <strong class="kpi-value" id="nj-res-weeks">22주</strong>
-                  <span class="kpi-sub" id="nj-res-weeks-sub">TDI 10주 + FLI 12주</span>
+                  <span class="kpi-sub" id="nj-res-weeks-sub">회복 10주 + 육아 12주</span>
                 </div>
                 <div class="kpi-card">
                   <span class="kpi-label">총 예상 수령액 (세전)</span>
                   <strong class="kpi-value" id="nj-res-gross">$24,618</strong>
                   <span class="kpi-sub" id="nj-res-breakdown">TDI $11,190 + FLI $13,428</span>
                 </div>
-                <div class="kpi-card">
-                  <span class="kpi-label" id="nj-res-net-label">실수령 예상 (10% 공제)</span>
-                  <strong class="kpi-value" id="nj-res-net">$22,156</strong>
-                  <span class="kpi-sub">NJ 주 소득세 $0 (비과세)</span>
-                </div>
               </div>
 
-              <!-- Stacked Timeline Visualization -->
+              <!-- Simplified Single-Bar Timeline & Key Dates -->
               <div class="card timeline-card">
                 <div class="card-title-row">
-                  <h3>휴직 &amp; 고용 보장 타임라인</h3>
+                  <h3>내 휴직 일정 한눈에 보기</h3>
                   <span class="chip-tag chip-blue" id="nj-timeline-badge">총 22주 유급 휴직</span>
                 </div>
 
-                <div class="timeline-bars">
-                  <div class="timeline-row">
-                    <div class="timeline-row-label">
-                      <strong>급여 수령</strong>
-                      <span>주정부 보험</span>
-                    </div>
-                    <div class="timeline-track" id="nj-pay-track"></div>
-                  </div>
-                  <div class="timeline-row">
-                    <div class="timeline-row-label">
-                      <strong>고용 보장</strong>
-                      <span>복직 권리</span>
-                    </div>
-                    <div class="timeline-track" id="nj-protect-track"></div>
-                  </div>
-                </div>
+                <div class="timeline-track nj-single-track" id="nj-pay-track"></div>
 
                 <div class="timeline-legend">
-                  <span><i class="dot dot-tdi-pre"></i>TDI 출산 전</span>
-                  <span><i class="dot dot-tdi-post"></i>TDI 출산 후</span>
-                  <span><i class="dot dot-fli"></i>FLI 본딩</span>
-                  <span><i class="dot dot-fmla"></i>FMLA / TDI 보장</span>
-                  <span><i class="dot dot-njfla"></i>NJFLA / FLI 보장</span>
+                  <span><i class="dot dot-tdi-pre"></i>출산 전 회복 (TDI)</span>
+                  <span><i class="dot dot-tdi-post"></i>출산 후 회복 (TDI)</span>
+                  <span><i class="dot dot-fli"></i>아기 본딩 (FLI)</span>
                 </div>
+
+                <p class="nj-protect-note" id="nj-protect-note">
+                  고용 보장: 회복기(FMLA·TDI)와 육아기(NJFLA·FLI)가 이어져 복직 권리가 보호돼요.
+                </p>
 
                 <!-- Calendar Milestones -->
                 <div class="milestone-list" id="nj-milestones"></div>
@@ -419,171 +423,14 @@
           </div>
         </section>
 
-        <!-- 4 Core Programs Comparison -->
-        <section id="nj-programs-section" class="section-block scroll-target" aria-labelledby="nj-programs-heading">
-          <div class="section-header">
-            <h2 id="nj-programs-heading">한눈에 보는 4가지 핵심 제도</h2>
-            <p>돈을 주는 제도(TDI·FLI)와 자리를 지키는 제도(FMLA·NJFLA)는 별개이며 동시에 겹쳐서(Concurrent) 사용합니다.</p>
-          </div>
-
-          <div class="program-grid">
-            <article class="card program-card">
-              <div class="program-top">
-                <span class="chip-tag chip-blue">급여 지급</span>
-                <span class="program-code">NJ TDI</span>
-              </div>
-              <h3>단기 장애 보험 (Temporary Disability)</h3>
-              <ul class="detail-list">
-                <li><strong>대상:</strong> 출산 산모 본인 (임신·출산 의학적 회복)</li>
-                <li><strong>기간:</strong> 통상 <strong>출산 전 4주 + 출산 후 6주</strong> (제왕절개 8주), 의학적 소견 시 최대 26주</li>
-                <li><strong>대기 기간:</strong> 첫 7일은 대기주(Waiting Week)이나, 연속 <strong>22일 이상</strong> 휴직 시 소급 지급</li>
-                <li><strong>특징:</strong> 출산 전 4주는 미사용 시 이월 불가 ("Use it or lose it")</li>
-              </ul>
-            </article>
-
-            <article class="card program-card">
-              <div class="program-top">
-                <span class="chip-tag chip-mint">급여 지급</span>
-                <span class="program-code">NJ FLI</span>
-              </div>
-              <h3>가족 휴직 보험 (Family Leave Insurance)</h3>
-              <ul class="detail-list">
-                <li><strong>대상:</strong> 엄마·아빠 모두 (출산·입양·위탁 자녀 본딩)</li>
-                <li><strong>기간:</strong> 자녀 출생/입양 후 12개월 내 <strong>연속 최대 12주</strong> (또는 분할 최대 56일)</li>
-                <li><strong>대기 기간:</strong> <strong>없음</strong> (첫날부터 지급)</li>
-                <li><strong>특징:</strong> 산모는 TDI 종료 직후 곧바로 FLI 12주를 이어서 사용 가능</li>
-              </ul>
-            </article>
-
-            <article class="card program-card">
-              <div class="program-top">
-                <span class="chip-tag chip-purple">고용 보장 · 2026 개정</span>
-                <span class="program-code">NJFLA</span>
-              </div>
-              <h3>뉴저지 가족 휴직법 (NJ Family Leave Act)</h3>
-              <ul class="detail-list">
-                <li><strong>사업장 기준:</strong> <strong>2026년 7월 17일부터 15인 이상</strong> 사업장 (기존 30인에서 확대)</li>
-                <li><strong>근로자 요건:</strong> 근속 <strong>3개월 이상 &amp; 250시간 이상</strong> (기존 12개월/1,000시간에서 완화)</li>
-                <li><strong>기간 및 용도:</strong> 24개월 내 최대 12주, <strong>자녀 본딩 전용</strong> (FMLA와 순차 스택 가능)</li>
-                <li><strong>추가 개정(A3451):</strong> TDI·FLI 수급자 자체의 복직 권리 및 병가/휴직 사용 순서 선택권 보장</li>
-              </ul>
-            </article>
-
-            <article class="card program-card">
-              <div class="program-top">
-                <span class="chip-tag chip-gray">고용 보장 · 연방</span>
-                <span class="program-code">Federal FMLA</span>
-              </div>
-              <h3>연방 가족·의료 휴직법 (FMLA)</h3>
-              <ul class="detail-list">
-                <li><strong>사업장 기준:</strong> 반경 75마일 내 50인 이상 사업장</li>
-                <li><strong>근로자 요건:</strong> 근속 12개월 이상 &amp; 최근 12개월 1,250시간 이상 근무</li>
-                <li><strong>기간 및 용도:</strong> 12개월 내 최대 12주 (출산 회복 + 본딩 모두 해당)</li>
-                <li><strong>핵심 팁:</strong> 산모는 출산 회복(TDI) 때 FMLA를 먼저 쓰고, 본딩(FLI) 때 NJFLA 12주를 별도로 쓰면 <strong>최대 22~24주 고용 보장</strong>이 됩니다.</li>
-              </ul>
-            </article>
-          </div>
-        </section>
-
-        <!-- 2026 vs 2027 Key Rates & Tax Guide -->
-        <section class="section-block two-col-section">
-          <div id="nj-rates-section" class="card scroll-target">
-            <div class="card-title-row">
-              <h3>2026 vs 2027 주요 기준표</h3>
-              <span class="chip-tag chip-gray">NJDOL 공식</span>
-            </div>
-            <div class="table-wrap">
-              <table class="data-table data-table-sticky">
-                <thead>
-                  <tr>
-                    <th>항목</th>
-                    <th>2026년</th>
-                    <th>2027년</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>급여 대체율</td>
-                    <td colspan="2">기준 연도 평균 주급(AWW)의 <strong>85%</strong></td>
-                  </tr>
-                  <tr>
-                    <td>최대 주간 수령액</td>
-                    <td class="num"><strong>$1,119</strong>/주</td>
-                    <td class="num"><strong>$1,158</strong>/주</td>
-                  </tr>
-                  <tr>
-                    <td>상한 도달 연봉</td>
-                    <td class="num">~$68,456</td>
-                    <td class="num">~$70,842</td>
-                  </tr>
-                  <tr>
-                    <td>자격 요건 ①</td>
-                    <td class="num">20주×$310</td>
-                    <td class="num">20주×$319</td>
-                  </tr>
-                  <tr>
-                    <td>자격 요건 ②</td>
-                    <td class="num">$15,500+</td>
-                    <td class="num">$16,000+</td>
-                  </tr>
-                  <tr>
-                    <td>신청 마감 기한</td>
-                    <td colspan="2">휴직 시작일로부터 <strong>30일 이내</strong></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="table-footnote">
-              * 기준 연도(Base Year)는 휴직 시작 직전 완료된 최근 5개 분기 중 앞선 4개 분기의 소득을 기준으로 합니다.
-            </p>
-          </div>
-
-          <div id="nj-tax-section" class="card scroll-target">
-            <div class="card-title-row">
-              <h3>TDI · FLI 세금 처리</h3>
-              <span class="chip-tag chip-gray">연말 정산 참고</span>
-            </div>
-            <div class="tax-rows">
-              <div class="tax-row">
-                <span class="chip-tag chip-mint tax-badge">비과세</span>
-                <div>
-                  <strong>뉴저지 주 소득세 (NJ State Income Tax)</strong>
-                  <p>TDI와 FLI 수령액 모두 뉴저지 주 소득세가 <strong>전액 면제</strong>됩니다. NJ-1040 주 세금보고서에 신고하지 않아요.</p>
-                </div>
-              </div>
-              <div class="tax-row">
-                <span class="chip-tag chip-red tax-badge">과세 대상</span>
-                <div>
-                  <strong>연방 소득세 (Federal Income Tax)</strong>
-                  <p>
-                    IRS는 FLI(Form <code>1099-G</code>)와 고용주 부담분 TDI(고용주 <code>W-2</code>)를 과세 소득으로 봅니다.
-                    신청 시 <strong>10% 자발적 원천징수</strong>를 선택하면 내년 세금 부담을 줄일 수 있어요.
-                  </p>
-                </div>
-              </div>
-              <div class="tax-row">
-                <span class="chip-tag chip-gray tax-badge">조건부</span>
-                <div>
-                  <strong>FICA &amp; Private Plan 확인</strong>
-                  <p>
-                    일부 회사는 주정부 대신 자체 <strong>Private Plan</strong>(MetLife, Prudential 등)을 운영합니다.
-                    신청 창구가 회사 지정 보험사이므로 HR에 먼저 확인하세요.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Interactive Step-by-Step Checklist -->
+        <!-- Simple 5-Step Chronological Checklist -->
         <section id="nj-checklist-section" class="section-block scroll-target" aria-labelledby="nj-checklist-heading">
           <div class="section-header-row">
             <div>
-              <h2 id="nj-checklist-heading">시기별 실전 신청 체크리스트</h2>
-              <p>체크 상태는 이 기기에 자동 저장됩니다.</p>
+              <h2 id="nj-checklist-heading">이 순서대로만 준비하세요 (5단계)</h2>
             </div>
             <div class="checklist-progress-wrap">
-              <span id="nj-checklist-count" class="value-badge">0 / 8 완료</span>
+              <span id="nj-checklist-count" class="value-badge">0 / 5 완료</span>
               <button type="button" class="btn-soft-sm" id="nj-checklist-reset">초기화</button>
             </div>
           </div>
@@ -595,11 +442,125 @@
           <div class="checklist-grid" id="nj-checklist">
             <!-- Rendered via nj-leave.js -->
           </div>
+        </section>
+
+        <!-- Clean Expandable Reference Accordions (Zero Clutter Until Needed!) -->
+        <section id="nj-faq-section" class="section-block scroll-target" aria-labelledby="nj-faq-heading">
+          <div class="section-header">
+            <h2 id="nj-faq-heading">더 자세한 규정 (필요할 때만 펼쳐보기)</h2>
+          </div>
+
+          <div class="nj-faq-stack">
+            <details class="card nj-faq-item">
+              <summary>
+                <span>돈 받는 보험(TDI·FLI) vs 자리 지키는 법(FMLA·NJFLA) 차이</span>
+              </summary>
+              <div class="nj-faq-body">
+                <div class="nj-mini-grid">
+                  <div class="nj-mini-box">
+                    <span class="chip-tag chip-blue">돈 받는 보험 ① · TDI</span>
+                    <strong>출산 전·후 몸조리 급여</strong>
+                    <p>출산 산모 대상. 보통 <strong>출산 전 4주 + 출산 후 6주(자연)/8주(제왕)</strong> 지급. 출산 전 4주는 안 쓰면 소멸되며, 첫 7일 대기기간은 22일 이상 쉬면 소급 지급돼요.</p>
+                  </div>
+                  <div class="nj-mini-box">
+                    <span class="chip-tag chip-mint">돈 받는 보험 ② · FLI</span>
+                    <strong>아기 육아(본딩) 급여</strong>
+                    <p>엄마·아빠 모두 출생 후 12개월 내 <strong>연속 12주</strong>(분할 시 56일) 사용. 대기기간 없이 첫날부터 지급되며, 엄마는 TDI 끝난 다음 날 바로 이어 쓸 수 있어요.</p>
+                  </div>
+                  <div class="nj-mini-box">
+                    <span class="chip-tag chip-purple">자리 지키는 법 ① · NJFLA</span>
+                    <strong>뉴저지 가족 휴직법 (2026.7 개정)</strong>
+                    <p>2026년 7월 17일부터 <strong>15인 이상 사업장 · 근속 3개월(250시간)</strong>으로 크게 완화! 자녀 본딩 12주 고용 보장 + TDI·FLI 수급자 복직 권리까지 강화됐어요.</p>
+                  </div>
+                  <div class="nj-mini-box">
+                    <span class="chip-tag chip-gray">자리 지키는 법 ② · 연방 FMLA</span>
+                    <strong>연방 가족·의료 휴직법</strong>
+                    <p>50인 이상 사업장 · 근속 12개월(1,250시간) 기준 12주 보장. 엄마는 회복기(TDI)에 FMLA를 쓰고, 육아기(FLI)에 NJFLA 12주를 따로 써서 <strong>총 22~24주</strong>를 지켜요.</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="card nj-faq-item">
+              <summary>
+                <span>2026 vs 2027 최대 수령액 &amp; 수급 자격 기준표</span>
+              </summary>
+              <div class="nj-faq-body">
+                <div class="table-wrap">
+                  <table class="data-table data-table-compact">
+                    <thead>
+                      <tr>
+                        <th>항목</th>
+                        <th>2026년</th>
+                        <th>2027년</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>급여 대체율</td>
+                        <td colspan="2">평균 주급의 <strong>85%</strong></td>
+                      </tr>
+                      <tr>
+                        <td>최대 주간 수령액</td>
+                        <td class="num"><strong>$1,119</strong>/주</td>
+                        <td class="num"><strong>$1,158</strong>/주</td>
+                      </tr>
+                      <tr>
+                        <td>상한 도달 연봉</td>
+                        <td class="num">~$68,456</td>
+                        <td class="num">~$70,842</td>
+                      </tr>
+                      <tr>
+                        <td>자격 요건 (택 1)</td>
+                        <td class="num">20주×$310 또는 $15,500+</td>
+                        <td class="num">20주×$319 또는 $16,000+</td>
+                      </tr>
+                      <tr>
+                        <td>신청 기한</td>
+                        <td colspan="2">휴직 시작일로부터 <strong>30일 이내</strong></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+
+            <details class="card nj-faq-item">
+              <summary>
+                <span>세금 처리 &amp; 사설 보험(Private Plan) 주의사항</span>
+              </summary>
+              <div class="nj-faq-body">
+                <div class="tax-rows">
+                  <div class="tax-row">
+                    <span class="chip-tag chip-mint tax-badge">비과세</span>
+                    <div>
+                      <strong>뉴저지 주 소득세 $0</strong>
+                      <p>TDI와 FLI 모두 뉴저지 주 세금이 전액 면제돼요.</p>
+                    </div>
+                  </div>
+                  <div class="tax-row">
+                    <span class="chip-tag chip-red tax-badge">과세</span>
+                    <div>
+                      <strong>연방 소득세 과세 (10% 미리 공제 추천)</strong>
+                      <p>FLI(<code>1099-G</code>)와 고용주 부담 TDI(<code>W-2</code>)는 연방세 대상이에요. 신청 시 10% 원천징수를 켜두면 내년 세금 폭탄을 막을 수 있어요.</p>
+                    </div>
+                  </div>
+                  <div class="tax-row">
+                    <span class="chip-tag chip-gray tax-badge">HR 확인</span>
+                    <div>
+                      <strong>회사 자체 사설 보험(Private Plan)</strong>
+                      <p>MetLife·Prudential 등 회사 사설 보험이 있는 경우 주정부가 아니라 지정 보험사로 신청해야 해요.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
 
           <div class="official-links">
-            <span>공식 포털</span>
+            <span>공식 사이트</span>
             <a href="https://myleavebenefits.nj.gov" target="_blank" rel="noopener noreferrer">NJ MyLeaveBenefits ↗</a>
-            <a href="https://www.nj.gov/oag/dcr/law.html" target="_blank" rel="noopener noreferrer">NJFLA (민권국) ↗</a>
+            <a href="https://www.nj.gov/oag/dcr/law.html" target="_blank" rel="noopener noreferrer">NJFLA ↗</a>
             <a href="https://www.dol.gov/agencies/whd/fmla" target="_blank" rel="noopener noreferrer">연방 FMLA ↗</a>
           </div>
         </section>
@@ -1349,7 +1310,258 @@
         </div>
       </div>
     </section>
+
+    <!-- ================================================================
+         TAB 4: 신생아 초점책 메이커 (Newborn Focus Book Maker)
+         ================================================================ -->
+    <section
+      id="panel-focus-book"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tab-btn-focus-book"
+      hidden
+    >
+      <div class="container">
+        <!-- Clean Minimal Page Header -->
+        <div class="card hero-sheet hero-sheet-compact">
+          <h1>신생아 초점책 메이커</h1>
+
+          <div class="summary-strip">
+            <div class="summary-cell">
+              <span class="metric-label">권장 시기</span>
+              <strong class="metric-value text-accent">생후 0~3개월</strong>
+            </div>
+            <div class="summary-cell">
+              <span class="metric-label">권장 거리</span>
+              <strong class="metric-value">눈 앞 20~30cm</strong>
+            </div>
+            <div class="summary-cell">
+              <span class="metric-label">지원 용지</span>
+              <strong class="metric-value">US Letter · A4</strong>
+            </div>
+            <div class="summary-cell">
+              <span class="metric-label">활용 방식</span>
+              <strong class="metric-value">PDF · 인쇄 · 폰 뷰어</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Focus Book Maker Section -->
+        <section id="fb-maker-section" class="section-block scroll-target" aria-label="초점책 만들기">
+          <!-- Mobile Sticky Quick Action Bar -->
+          <div class="mobile-sticky-result" id="fb-mobile-summary" aria-live="polite">
+            <div class="msr-metrics">
+              <div class="msr-item">
+                <span class="msr-label">생성 페이지</span>
+                <strong class="msr-val msr-accent" id="fb-msr-pages">총 2장</strong>
+              </div>
+              <div class="msr-divider" aria-hidden="true"></div>
+              <div class="msr-item">
+                <span class="msr-label">현재 설정</span>
+                <strong class="msr-val" id="fb-msr-meta">흑백 · US Letter</strong>
+              </div>
+            </div>
+            <div class="fb-msr-actions">
+              <button type="button" class="msr-jump-btn fb-msr-ghost" id="fb-msr-viewer">폰 보기</button>
+              <button type="button" class="msr-jump-btn" id="fb-msr-download">PDF</button>
+            </div>
+          </div>
+
+          <div class="calc-grid fb-maker-grid">
+            <!-- Left Controls -->
+            <div class="card calc-controls">
+              <!-- Book Mode -->
+              <div class="control-group">
+                <label class="control-label">초점책 방식</label>
+                <div class="segmented-control" id="fb-mode-group" role="group" aria-label="초점책 방식 선택">
+                  <button type="button" class="seg-btn active" data-mode="picture">그림책 모드</button>
+                  <button type="button" class="seg-btn" data-mode="name">아기 이름 모드</button>
+                </div>
+              </div>
+
+              <!-- Baby Name Input (Shown in Name Mode) -->
+              <div class="control-group hidden" id="fb-name-group">
+                <label class="control-label" for="fb-input-name">아기 이름 / 태명 (영문 · 한글)</label>
+                <input
+                  type="text"
+                  id="fb-input-name"
+                  class="text-input"
+                  placeholder="예: LOVE, NOAH, 사랑"
+                  maxlength="20"
+                  value="LOVE"
+                />
+              </div>
+
+              <!-- Page Count (Shown in Picture Book Mode) -->
+              <div class="control-group" id="fb-page-count-group">
+                <label class="control-label">만들 페이지 수</label>
+                <div class="preset-chips" id="fb-page-count-chips" role="group" aria-label="페이지 수 선택">
+                  <button type="button" class="chip-btn" data-pages="1">1장</button>
+                  <button type="button" class="chip-btn active" data-pages="2">2장</button>
+                  <button type="button" class="chip-btn" data-pages="4">4장</button>
+                  <button type="button" class="chip-btn" data-pages="6">6장</button>
+                </div>
+              </div>
+
+              <!-- Developmental Color Stage -->
+              <div class="control-group">
+                <label class="control-label">월령별 컬러 단계</label>
+                <div class="segmented-control segmented-3" id="fb-stage-group" role="group" aria-label="월령별 컬러 선택">
+                  <button type="button" class="seg-btn active" data-stage="bw">흑백 (0~2개월)</button>
+                  <button type="button" class="seg-btn" data-stage="red">흑백+레드</button>
+                  <button type="button" class="seg-btn" data-stage="primary">원색 (3개월+)</button>
+                </div>
+              </div>
+
+              <!-- Grid Layout -->
+              <div class="control-group">
+                <label class="control-label">페이지 격자 레이아웃</label>
+                <div class="segmented-control segmented-3" id="fb-layout-group" role="group" aria-label="페이지 레이아웃 선택">
+                  <button type="button" class="seg-btn" data-layout="1">1×1 크게</button>
+                  <button type="button" class="seg-btn active" data-layout="4">2×2 보통</button>
+                  <button type="button" class="seg-btn" data-layout="9">3×3 작게</button>
+                </div>
+              </div>
+
+              <!-- Theme Selector Dropdown (7 Themes including '27 Red Sheep!) -->
+              <div class="control-group">
+                <label class="control-label" for="fb-select-theme">일러스트 테마</label>
+                <select id="fb-select-theme" class="select-input">
+                  <option value="theme-sheep" selected>붉은양띠 '27 (아기양 · 구름 · 별)</option>
+                  <option value="theme-none">기본 기하학 (과녁 · 나선 · 체크)</option>
+                  <option value="theme-bear">테디베어 (곰돌이 · 리본 · 꿀)</option>
+                  <option value="theme-paw">발자국 (발바닥 · 강아지 · 고양이)</option>
+                  <option value="theme-nature">자연 (해님 · 꽃 · 나비 · 무지개)</option>
+                  <option value="theme-space">우주 (로켓 · 행성 · 초승달)</option>
+                  <option value="theme-zoo">동물원 (판다 · 고래 · 사자 · 부엉이)</option>
+                </select>
+              </div>
+
+              <!-- Border & Paper Size (2-col) -->
+              <div class="two-col-inputs two-col-keep">
+                <div class="control-group">
+                  <label class="control-label" for="fb-select-border">테두리 모양</label>
+                  <select id="fb-select-border" class="select-input">
+                    <option value="border-rounded" selected>둥근 모서리</option>
+                    <option value="border-solid">기본 실선</option>
+                    <option value="border-dashed">자르기 파선</option>
+                    <option value="border-double">이중 테두리</option>
+                    <option value="border-dotted">점선 테두리</option>
+                  </select>
+                </div>
+                <div class="control-group">
+                  <label class="control-label" for="fb-select-paper">인쇄 용지 규격</label>
+                  <select id="fb-select-paper" class="select-input">
+                    <option value="letter" selected>US Letter (미국 가정용)</option>
+                    <option value="a4">A4 (한국/표준)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Smart Toggles -->
+              <div class="toggles-stack">
+                <label class="toggle-row">
+                  <input type="checkbox" id="fb-invert-toggle" checked />
+                  <span class="toggle-text">
+                    <strong>교차 흑백 반전</strong>
+                  </span>
+                  <span class="toggle-track" aria-hidden="true"></span>
+                </label>
+
+                <label class="toggle-row">
+                  <input type="checkbox" id="fb-cover-toggle" />
+                  <span class="toggle-text">
+                    <strong>표지 페이지 추가</strong>
+                  </span>
+                  <span class="toggle-track" aria-hidden="true"></span>
+                </label>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="fb-action-grid">
+                <button type="button" class="btn-soft-sm fb-action-btn" id="fb-btn-shuffle">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 3 21 3 21 8"></polyline>
+                    <line x1="4" y1="20" x2="21" y2="3"></line>
+                    <polyline points="21 16 21 21 16 21"></polyline>
+                    <line x1="15" y1="15" x2="21" y2="21"></line>
+                    <line x1="4" y1="4" x2="9" y2="9"></line>
+                  </svg>
+                  <span>패턴 섞기</span>
+                </button>
+                <button type="button" class="btn-soft-sm fb-action-btn fb-btn-viewer" id="fb-btn-viewer">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                  </svg>
+                  <span>폰으로 바로 보기</span>
+                </button>
+                <button type="button" class="btn-primary-sm fb-action-btn" id="fb-btn-download">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>PDF 다운로드</span>
+                </button>
+                <button type="button" class="btn-soft-sm fb-action-btn" id="fb-btn-print">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                    <rect x="6" y="14" width="12" height="8"></rect>
+                  </svg>
+                  <span>바로 인쇄</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Live Printable Preview -->
+            <div class="fb-preview-col scroll-target" id="fb-preview-anchor">
+              <div class="card fb-preview-card">
+                <div class="fb-preview-bar">
+                  <div>
+                    <h3>미리보기</h3>
+                    <p class="chart-subtitle" id="fb-preview-meta">US Letter · 총 2페이지 (2×2 격자)</p>
+                  </div>
+                  <div class="segmented-control fb-tap-switch" id="fb-tap-mode" role="group" aria-label="카드 터치 동작 선택">
+                    <button type="button" class="seg-btn active" data-tap="cycle">터치: 그림 변경</button>
+                    <button type="button" class="seg-btn" data-tap="invert">터치: 흑백 반전</button>
+                  </div>
+                </div>
+
+                <div id="fb-pages-container" class="fb-pages-stack">
+                  <!-- Crisp Vector SVG pages rendered by focus-book.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
   </main>
+
+  <!-- Fullscreen Mobile Focus Book Viewer Modal -->
+  <div id="fb-viewer-modal" class="fb-viewer-modal hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-label="전체화면 초점책 뷰어">
+    <div class="fb-viewer-top">
+      <div class="fb-viewer-info">
+        <strong id="fb-viewer-counter">1 / 8</strong>
+        <span id="fb-viewer-label">붉은양 얼굴</span>
+      </div>
+      <div class="fb-viewer-top-btns">
+        <button type="button" class="fb-vbtn" id="fb-viewer-flip">흑백 반전</button>
+        <button type="button" class="fb-vbtn" id="fb-viewer-auto">자동 넘김</button>
+        <button type="button" class="fb-vbtn fb-vbtn-close" id="fb-viewer-close" aria-label="뷰어 닫기">닫기 ×</button>
+      </div>
+    </div>
+
+    <div class="fb-viewer-body">
+      <button type="button" class="fb-vnav fb-vnav-prev" id="fb-viewer-prev" aria-label="이전 카드">‹</button>
+      <div id="fb-viewer-stage" class="fb-viewer-stage"></div>
+      <button type="button" class="fb-vnav fb-vnav-next" id="fb-viewer-next" aria-label="다음 카드">›</button>
+    </div>
+
+    <p class="fb-viewer-foot">좌우로 스와이프하거나 화살표를 눌러 카드를 넘기세요 · 아기 눈앞 20~30cm 거리 권장</p>
+  </div>
 
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -1391,12 +1603,12 @@
       aria-controls="panel-buying-guide"
       data-tab="buying-guide"
     >
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
         <line x1="3" y1="6" x2="21" y2="6"></line>
         <path d="M16 10a4 4 0 0 1-8 0"></path>
       </svg>
-      <span>예비맘 목록</span>
+      <span>구매목록</span>
     </button>
 
     <button
@@ -1407,13 +1619,13 @@
       aria-controls="panel-nj-leave"
       data-tab="nj-leave"
     >
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="3" y="4" width="18" height="18" rx="3"></rect>
         <line x1="16" y1="2" x2="16" y2="6"></line>
         <line x1="8" y1="2" x2="8" y2="6"></line>
         <line x1="3" y1="10" x2="21" y2="10"></line>
       </svg>
-      <span>NJ 출산휴가</span>
+      <span>출산휴가</span>
     </button>
 
     <button
@@ -1424,20 +1636,37 @@
       aria-controls="panel-trump-account"
       data-tab="trump-account"
     >
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
         <polyline points="16 7 22 7 22 13"></polyline>
       </svg>
       <span>트럼프·529</span>
+    </button>
+
+    <button
+      type="button"
+      class="bottom-tab-btn"
+      role="tab"
+      aria-selected="false"
+      aria-controls="panel-focus-book"
+      data-tab="focus-book"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+      </svg>
+      <span>초점책</span>
     </button>
   </nav>
 
   <!-- Toast Notification -->
   <div id="site-toast" class="site-toast" role="status" aria-live="polite"></div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
   <script src="js/app.js" defer></script>
   <script src="js/nj-leave.js" defer></script>
   <script src="js/trump-calc.js" defer></script>
   <script src="js/buying-guide.js" defer></script>
+  <script src="js/focus-book.js" defer></script>
 </body>
 </html>

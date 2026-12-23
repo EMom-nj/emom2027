@@ -24,56 +24,38 @@
 
   const CHECKLIST_ITEMS = [
     {
-      id: 'chk-paystub',
-      phase: '임신 중 · 사전 확인',
-      title: '급여명세서에서 NJ SUI/SDI/FLI 공제 확인',
-      desc: '뉴저지 근무지 세금이 공제되어야 NJ TDI·FLI 수급 대상입니다. (뉴욕 근무 시 NY 제도 신청)',
-    },
-    {
-      id: 'chk-hr-plan',
-      phase: '임신 중 · 사전 확인',
-      title: '회사 HR에 State Plan vs Private Plan 및 Top-up 확인',
-      desc: '사설 보험(Private Plan) 가입 사업장은 주정부가 아닌 지정 보험사로 신청하며, 회사 유급휴가(Top-up) 병행 규정을 미리 확인하세요.',
+      id: 'chk-hr',
+      phase: '1단계 · 임신 중',
+      title: '급여명세서(NJ SDI/FLI) & 회사 HR 확인',
+      desc: '뉴저지 세금이 공제되는지 보고, HR에 주정부 신청인지 회사 자체 사설 보험(Private Plan)인지 확인하세요.',
     },
     {
       id: 'chk-notice',
-      phase: '휴직 30일 전',
-      title: '회사에 서면 휴직 통보 (최소 30일 전 권장)',
-      desc: 'NJFLA(본딩) 및 FMLA 고용 보장 요건(30일 사전 통보)을 충족하도록 이메일 등으로 기록을 남기세요.',
+      phase: '2단계 · 휴직 30일 전',
+      title: '회사에 휴직 일정 서면 통보',
+      desc: '고용 보장(FMLA·NJFLA) 요건을 맞추기 위해 최소 30일 전에 이메일 등으로 일정을 남겨 두세요.',
     },
     {
-      id: 'chk-tdi-apply',
-      phase: '휴직 시작 직후',
-      title: 'TDI 온라인 신청 (휴직 시작일로부터 30일 이내)',
-      desc: 'myleavebenefits.nj.gov에서 신청 후 발급되는 Online Form ID를 산부인과(OB/GYN)에 전달해 의학적 소견을 완료하세요.',
+      id: 'chk-apply',
+      phase: '3단계 · 휴직 시작 후 30일 내',
+      title: 'TDI 온라인 신청 + 산부인과(OB) 서류 전달',
+      desc: 'myleavebenefits.nj.gov 신청 후 받은 Form ID를 산부인과에 전달하고, 연방세 10% 공제 여부를 선택하세요.',
     },
     {
-      id: 'chk-tax-option',
-      phase: '신청 시 선택',
-      title: '연방 소득세 10% 자발적 원천징수 여부 선택',
-      desc: 'NJ 주 소득세는 비과세이지만 연방세는 과세 대상입니다. 원천징수를 체크해 두면 연말 세금 부담을 줄일 수 있습니다.',
+      id: 'chk-birth',
+      phase: '4단계 · 출산 직후',
+      title: '실제 출산일 업데이트 & 아기 건강보험 등록',
+      desc: '출산 후 TDI 계정에 실제 출산일·분만 방식을 보고하고, 직장 보험에 30일 내 아기를 추가하세요.',
     },
     {
-      id: 'chk-birth-update',
-      phase: '출산 직후',
-      title: '실제 출산일·분만 방식 업데이트 & 아기 건강보험 등재',
-      desc: '출산 후 TDI 계정에 실제 출산일을 보고하고, 직장 건강보험에는 출생일로부터 보통 30일 이내 아기를 등록하세요.',
-    },
-    {
-      id: 'chk-fli-transition',
-      phase: 'TDI 종료 직전',
-      title: 'FLI 본딩 휴직 전환 확인 (FL2 안내 또는 신규 신청)',
-      desc: '주정부 TDI 수급자는 회복 종료 전 FLI 전환 안내(FL2)를 받습니다. 배우자는 아기 출생 후 12개월 내 원하는 시점에 별도 신청하세요.',
-    },
-    {
-      id: 'chk-tax-forms',
-      phase: '다음 해 초',
-      title: '세금보고 서류 챙기기 (FLI 1099-G / TDI W-2)',
-      desc: 'FLI는 주정부 포털에서 Form 1099-G를 다운로드하고, TDI 과세분은 회사 W-2에 합산되었는지 확인하세요.',
+      id: 'chk-fli',
+      phase: '5단계 · 회복 종료 직전',
+      title: '육아휴직(FLI 12주) 전환 확인',
+      desc: 'TDI 종료 전 오는 전환 안내(FL2)로 바로 이어서 신청하세요. 아빠는 출생 후 12개월 내 별도 신청해요.',
     },
   ];
 
-  const STORAGE_KEY = 'nj_parenting_hub_leave_checklist_v1';
+  const STORAGE_KEY = 'nj_parenting_hub_leave_checklist_v2';
 
   const state = {
     year: 2026,
@@ -101,7 +83,6 @@
     const fliVal = document.getElementById('nj-fli-weeks-val');
     const dueDateInput = document.getElementById('nj-due-date');
     const dateLabel = document.getElementById('nj-date-label');
-    const dateHint = document.getElementById('nj-date-hint');
     const withholdCheckbox = document.getElementById('nj-withhold-tax');
     const eligibilityAlert = document.getElementById('nj-eligibility-alert');
 
@@ -120,7 +101,7 @@
 
     const timelineBadge = document.getElementById('nj-timeline-badge');
     const payTrack = document.getElementById('nj-pay-track');
-    const protectTrack = document.getElementById('nj-protect-track');
+    const protectNote = document.getElementById('nj-protect-note');
     const milestonesEl = document.getElementById('nj-milestones');
 
     if (!salaryInput) return;
@@ -184,11 +165,9 @@
 
       tdiWrap.classList.toggle('hidden', state.scenario === 'partner');
       if (state.scenario === 'partner') {
-        dateLabel.textContent = 'FLI 육아 휴직 시작 예정일 (Start Date)';
-        dateHint.textContent = '자녀 출생/입양 후 12개월 이내 원하는 시작일을 선택하세요.';
+        dateLabel.textContent = '육아휴직 시작 예정일';
       } else {
-        dateLabel.textContent = '출산 예정일 (Due Date — 일정 자동 계산)';
-        dateHint.textContent = '예정일을 입력하면 출산 전 4주 TDI 시작일, 신청 마감일, FLI 전환일, 복직일을 계산합니다.';
+        dateLabel.textContent = '출산 예정일';
       }
 
       // Eligibility Check
@@ -196,7 +175,7 @@
       const meetsAlt = state.salary >= cfg.altBaseEarnings;
       if (!meetsWeeks && !meetsAlt) {
         eligibilityAlert.classList.remove('hidden');
-        eligibilityAlert.innerHTML = `<strong>수급 자격 주의:</strong> ${state.year}년 기준 연도(Base Year)에 최소 <strong>주 ${fmtUSD(cfg.minBaseWeekWage)} 이상 20주 근무</strong> 또는 <strong>총소득 ${fmtUSD(cfg.altBaseEarnings)} 이상</strong> 요건을 충족해야 합니다.`;
+        eligibilityAlert.innerHTML = `<strong>수급 자격 주의:</strong> ${state.year}년 기준 최소 <strong>주 ${fmtUSD(cfg.minBaseWeekWage)} 이상 20주 근무</strong> 또는 <strong>연 소득 ${fmtUSD(cfg.altBaseEarnings)} 이상</strong> 요건을 충족해야 해요.`;
       } else {
         eligibilityAlert.classList.add('hidden');
       }
@@ -210,8 +189,8 @@
       resWeeks.textContent = `${totalWeeks}주`;
       resWeeksSub.textContent =
         state.scenario === 'partner'
-          ? `FLI 본딩 휴직 ${activeFliWeeks}주`
-          : `TDI ${activeTdiWeeks}주 + FLI ${activeFliWeeks}주`;
+          ? `육아 본딩(FLI) ${activeFliWeeks}주`
+          : `회복 ${activeTdiWeeks}주 + 육아 ${activeFliWeeks}주`;
 
       resGross.textContent = fmtUSD(grossTotal);
       resBreakdown.textContent =
@@ -220,62 +199,42 @@
           : `TDI ${fmtUSD(tdiTotal)} + FLI ${fmtUSD(fliTotal)}`;
 
       resNetLabel.textContent = state.withholdTax
-        ? '실수령 예상 (10% 공제)'
-        : '예상 수령액 (원천징수 미적용)';
+        ? '총 실수령 예상 (연방세 10% 공제)'
+        : '총 예상 수령액 (공제 미적용)';
       resNet.textContent = fmtUSD(netTotal);
 
       timelineBadge.textContent = `총 ${totalWeeks}주 유급 휴직`;
 
-      // Render Stacked Timeline Bars (Compact labels on narrow phones so nothing clips!)
+      // Render Single Clean Timeline Bar
       const isNarrow = window.innerWidth <= 600;
       payTrack.innerHTML = '';
-      protectTrack.innerHTML = '';
 
       if (state.scenario === 'partner') {
-        payTrack.appendChild(createSegment('seg-fli', activeFliWeeks, `FLI 본딩 ${activeFliWeeks}주`));
-        protectTrack.appendChild(
-          createSegment(
-            'seg-njfla',
-            activeFliWeeks,
-            isNarrow ? `NJFLA · FLI 보장 (${activeFliWeeks}주)` : `NJFLA · FMLA / FLI 고용 보장 (${activeFliWeeks}주)`
-          )
-        );
+        payTrack.appendChild(createSegment('seg-fli', activeFliWeeks, `육아 본딩 ${activeFliWeeks}주`));
+        if (protectNote) {
+          protectNote.textContent = `고용 보장: NJFLA·FLI 규정에 따라 ${activeFliWeeks}주 동안 복직 권리가 보호돼요.`;
+        }
       } else {
         const preWeeks = Math.min(4, activeTdiWeeks);
         const postWeeks = Math.max(0, activeTdiWeeks - preWeeks);
 
         if (preWeeks > 0) {
           payTrack.appendChild(
-            createSegment('seg-tdi-pre', preWeeks, isNarrow ? `전 ${preWeeks}주` : `TDI 전 ${preWeeks}주`)
+            createSegment('seg-tdi-pre', preWeeks, isNarrow ? `전 ${preWeeks}주` : `출산 전 ${preWeeks}주`)
           );
         }
         if (postWeeks > 0) {
           payTrack.appendChild(
-            createSegment('seg-tdi-post', postWeeks, isNarrow ? `후 ${postWeeks}주` : `TDI 후 ${postWeeks}주`)
+            createSegment('seg-tdi-post', postWeeks, isNarrow ? `후 ${postWeeks}주` : `출산 후 ${postWeeks}주`)
           );
         }
         if (activeFliWeeks > 0) {
           payTrack.appendChild(
-            createSegment('seg-fli', activeFliWeeks, isNarrow ? `FLI ${activeFliWeeks}주` : `FLI 본딩 ${activeFliWeeks}주`)
+            createSegment('seg-fli', activeFliWeeks, isNarrow ? `육아 ${activeFliWeeks}주` : `육아 본딩 ${activeFliWeeks}주`)
           );
         }
-
-        if (activeTdiWeeks > 0) {
-          const fmlaText = isNarrow
-            ? `FMLA·TDI (${activeTdiWeeks}주)`
-            : activeTdiWeeks <= 12
-              ? `FMLA + TDI 보장 (${activeTdiWeeks}주)`
-              : `FMLA(12주) + TDI 보장 (${activeTdiWeeks}주)`;
-          protectTrack.appendChild(createSegment('seg-fmla', activeTdiWeeks, fmlaText));
-        }
-        if (activeFliWeeks > 0) {
-          protectTrack.appendChild(
-            createSegment(
-              'seg-njfla',
-              activeFliWeeks,
-              isNarrow ? `NJFLA·FLI (${activeFliWeeks}주)` : `NJFLA + FLI 보장 (${activeFliWeeks}주)`
-            )
-          );
+        if (protectNote) {
+          protectNote.textContent = `고용 보장: 회복기(FMLA·TDI)와 육아기(NJFLA·FLI)가 이어져 총 ${totalWeeks}주 복직 권리가 보호돼요.`;
         }
       }
 

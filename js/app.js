@@ -171,6 +171,7 @@
         'buying-guide': '붉은양띠 뉴욕/뉴저지 예비맘 첫 달 구매 목록 가이드',
         'nj-leave': '뉴저지 출산·육아 휴가 가이드 & 수령액 계산기',
         'trump-account': '트럼프 어카운트 vs 529 플랜 비교 계산기',
+        'focus-book': "신생아 초점책 메이커 | '27 붉은양띠맘 NY/NJ",
       };
       const title = tabTitles[currentTabId] || "'27 붉은양띠맘 NY/NJ";
       const hashPart = currentTabId === 'home' ? '' : `#${currentTabId}`;

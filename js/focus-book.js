@@ -1006,6 +1006,7 @@
     includeCover: false,
     tapAction: 'cycle', // 'cycle' | 'invert'
     seedOffset: 0,
+    activeMobilePage: 0,
     customSlots: {}, // key "p-s" -> { patternId?, invertOverride? }
   };
 
@@ -1020,7 +1021,7 @@
     const nameGroup = document.getElementById('fb-name-group');
     const nameInput = document.getElementById('fb-input-name');
     const pageCountGroup = document.getElementById('fb-page-count-group');
-    const pageCountChips = Array.from(document.querySelectorAll('#fb-page-count-chips .chip-btn'));
+    const pageCountChips = Array.from(document.querySelectorAll('#fb-page-count-chips .seg-btn'));
 
     const stageBtns = Array.from(document.querySelectorAll('#fb-stage-group .seg-btn'));
     const layoutBtns = Array.from(document.querySelectorAll('#fb-layout-group .seg-btn'));
@@ -1035,10 +1036,9 @@
     const downloadBtn = document.getElementById('fb-btn-download');
     const printBtn = document.getElementById('fb-btn-print');
 
-    const msrPages = document.getElementById('fb-msr-pages');
-    const msrMeta = document.getElementById('fb-msr-meta');
-    const msrViewerBtn = document.getElementById('fb-msr-viewer');
-    const msrDownloadBtn = document.getElementById('fb-msr-download');
+    const prevPageBtn = document.getElementById('fb-prev-page');
+    const nextPageBtn = document.getElementById('fb-next-page');
+    const pageIndicator = document.getElementById('fb-page-indicator');
 
     const tapModeBtns = Array.from(document.querySelectorAll('#fb-tap-mode .seg-btn'));
     const previewMeta = document.getElementById('fb-preview-meta');
@@ -1334,10 +1334,19 @@
       if (nameGroup) nameGroup.classList.toggle('hidden', state.pictureMode);
       if (pageCountGroup) pageCountGroup.classList.toggle('hidden', !state.pictureMode);
 
-      if (msrPages) msrPages.textContent = `총 ${totalPages}장`;
-      if (msrMeta) {
-        msrMeta.textContent = `${STAGE_META[state.colorStage].short} · ${spec.label}`;
+      if (state.activeMobilePage >= totalPages) {
+        state.activeMobilePage = Math.max(0, totalPages - 1);
       }
+      if (pageIndicator) {
+        const curModel = models[state.activeMobilePage];
+        pageIndicator.textContent =
+          curModel && curModel.isCover
+            ? `표지 · 1/${totalPages}`
+            : `${state.activeMobilePage + 1} / ${totalPages}`;
+      }
+      if (prevPageBtn) prevPageBtn.disabled = totalPages <= 1;
+      if (nextPageBtn) nextPageBtn.disabled = totalPages <= 1;
+
       if (previewMeta) {
         previewMeta.textContent = `${spec.label} · 총 ${totalPages}페이지 (${state.layout === 1 ? '1×1 대형' : state.layout === 4 ? '2×2 격자' : '3×3 미니'})`;
       }
@@ -1367,8 +1376,9 @@
           });
         }
 
+        const isActiveMobile = idx === state.activeMobilePage;
         return `
-          <div class="fb-page-sheet" data-paper="${state.paper}">
+          <div class="fb-page-sheet${isActiveMobile ? ' is-active-mobile' : ''}" data-paper="${state.paper}">
             <div class="fb-page-badge">
               <span>${m.isCover ? '표지 페이지' : `페이지 ${pageNum}`}</span>
               <span>${spec.label}</span>
@@ -1455,10 +1465,9 @@
       }
 
       const downloadLabelEl = downloadBtn ? downloadBtn.querySelector('span') : null;
-      const prevLabel = downloadLabelEl ? downloadLabelEl.textContent : 'PDF 다운로드';
+      const prevLabel = downloadLabelEl ? downloadLabelEl.textContent : 'PDF 저장';
       if (downloadBtn) downloadBtn.disabled = true;
-      if (downloadLabelEl) downloadLabelEl.textContent = 'PDF 생성 중...';
-      if (msrDownloadBtn) msrDownloadBtn.disabled = true;
+      if (downloadLabelEl) downloadLabelEl.textContent = '생성 중...';
 
       try {
         const { jsPDF } = window.jspdf;
@@ -1492,7 +1501,6 @@
       } finally {
         if (downloadBtn) downloadBtn.disabled = false;
         if (downloadLabelEl) downloadLabelEl.textContent = prevLabel;
-        if (msrDownloadBtn) msrDownloadBtn.disabled = false;
       }
     }
 
@@ -1629,9 +1637,50 @@
     if (coverToggle) {
       coverToggle.addEventListener('change', () => {
         state.includeCover = coverToggle.checked;
+        if (state.includeCover) state.activeMobilePage = 0;
         renderAll();
       });
     }
+
+    if (prevPageBtn) {
+      prevPageBtn.addEventListener('click', () => {
+        if (renderedPages.length <= 1) return;
+        state.activeMobilePage = (state.activeMobilePage - 1 + renderedPages.length) % renderedPages.length;
+        renderAll();
+      });
+    }
+
+    if (nextPageBtn) {
+      nextPageBtn.addEventListener('click', () => {
+        if (renderedPages.length <= 1) return;
+        state.activeMobilePage = (state.activeMobilePage + 1) % renderedPages.length;
+        renderAll();
+      });
+    }
+
+    // Swipe left/right on compact mobile preview stage to flip pages
+    let previewSwipeX = null;
+    pagesContainer.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches && e.touches[0]) previewSwipeX = e.touches[0].clientX;
+      },
+      { passive: true }
+    );
+    pagesContainer.addEventListener(
+      'touchend',
+      (e) => {
+        if (previewSwipeX === null || !e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - previewSwipeX;
+        previewSwipeX = null;
+        if (Math.abs(dx) > 45 && renderedPages.length > 1) {
+          state.activeMobilePage =
+            (state.activeMobilePage + (dx < 0 ? 1 : -1) + renderedPages.length) % renderedPages.length;
+          renderAll();
+        }
+      },
+      { passive: true }
+    );
 
     tapModeBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1652,10 +1701,7 @@
     }
 
     if (viewerBtn) viewerBtn.addEventListener('click', openViewer);
-    if (msrViewerBtn) msrViewerBtn.addEventListener('click', openViewer);
-
     if (downloadBtn) downloadBtn.addEventListener('click', exportPDF);
-    if (msrDownloadBtn) msrDownloadBtn.addEventListener('click', exportPDF);
 
     if (printBtn) {
       printBtn.addEventListener('click', () => {

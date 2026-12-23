@@ -1323,8 +1323,11 @@
     >
       <div class="container">
         <!-- Clean Minimal Page Header -->
-        <div class="card hero-sheet hero-sheet-compact">
-          <h1>신생아 초점책 메이커</h1>
+        <div class="card hero-sheet hero-sheet-compact fb-hero">
+          <div class="fb-hero-head">
+            <h1>신생아 초점책 메이커</h1>
+            <span class="chip-tag chip-accent fb-hero-pill">0~3개월 · 20~30cm</span>
+          </div>
 
           <div class="summary-strip">
             <div class="summary-cell">
@@ -1348,64 +1351,47 @@
 
         <!-- Interactive Focus Book Maker Section -->
         <section id="fb-maker-section" class="section-block scroll-target" aria-label="초점책 만들기">
-          <!-- Mobile Sticky Quick Action Bar -->
-          <div class="mobile-sticky-result" id="fb-mobile-summary" aria-live="polite">
-            <div class="msr-metrics">
-              <div class="msr-item">
-                <span class="msr-label">생성 페이지</span>
-                <strong class="msr-val msr-accent" id="fb-msr-pages">총 2장</strong>
-              </div>
-              <div class="msr-divider" aria-hidden="true"></div>
-              <div class="msr-item">
-                <span class="msr-label">현재 설정</span>
-                <strong class="msr-val" id="fb-msr-meta">흑백 · US Letter</strong>
-              </div>
-            </div>
-            <div class="fb-msr-actions">
-              <button type="button" class="msr-jump-btn fb-msr-ghost" id="fb-msr-viewer">폰 보기</button>
-              <button type="button" class="msr-jump-btn" id="fb-msr-download">PDF</button>
-            </div>
-          </div>
-
           <div class="calc-grid fb-maker-grid">
-            <!-- Left Controls -->
-            <div class="card calc-controls">
-              <!-- Book Mode -->
-              <div class="control-group">
-                <label class="control-label">초점책 방식</label>
-                <div class="segmented-control" id="fb-mode-group" role="group" aria-label="초점책 방식 선택">
-                  <button type="button" class="seg-btn active" data-mode="picture">그림책 모드</button>
-                  <button type="button" class="seg-btn" data-mode="name">아기 이름 모드</button>
+            <!-- Compact Controls -->
+            <div class="card calc-controls fb-controls-compact">
+              <!-- Row 1: Mode + Page Count (or Baby Name) -->
+              <div class="fb-row-2">
+                <div class="control-group">
+                  <label class="control-label">방식</label>
+                  <div class="segmented-control" id="fb-mode-group" role="group" aria-label="초점책 방식 선택">
+                    <button type="button" class="seg-btn active" data-mode="picture">그림책</button>
+                    <button type="button" class="seg-btn" data-mode="name">아기 이름</button>
+                  </div>
+                </div>
+
+                <!-- Page Count (Picture Book Mode) -->
+                <div class="control-group" id="fb-page-count-group">
+                  <label class="control-label">페이지 수</label>
+                  <div class="segmented-control fb-pages-seg" id="fb-page-count-chips" role="group" aria-label="페이지 수 선택">
+                    <button type="button" class="seg-btn" data-pages="1">1장</button>
+                    <button type="button" class="seg-btn active" data-pages="2">2장</button>
+                    <button type="button" class="seg-btn" data-pages="4">4장</button>
+                    <button type="button" class="seg-btn" data-pages="6">6장</button>
+                  </div>
+                </div>
+
+                <!-- Baby Name Input (Name Mode) -->
+                <div class="control-group hidden" id="fb-name-group">
+                  <label class="control-label" for="fb-input-name">아기 이름 / 태명</label>
+                  <input
+                    type="text"
+                    id="fb-input-name"
+                    class="text-input"
+                    placeholder="LOVE, 사랑"
+                    maxlength="20"
+                    value="LOVE"
+                  />
                 </div>
               </div>
 
-              <!-- Baby Name Input (Shown in Name Mode) -->
-              <div class="control-group hidden" id="fb-name-group">
-                <label class="control-label" for="fb-input-name">아기 이름 / 태명 (영문 · 한글)</label>
-                <input
-                  type="text"
-                  id="fb-input-name"
-                  class="text-input"
-                  placeholder="예: LOVE, NOAH, 사랑"
-                  maxlength="20"
-                  value="LOVE"
-                />
-              </div>
-
-              <!-- Page Count (Shown in Picture Book Mode) -->
-              <div class="control-group" id="fb-page-count-group">
-                <label class="control-label">만들 페이지 수</label>
-                <div class="preset-chips" id="fb-page-count-chips" role="group" aria-label="페이지 수 선택">
-                  <button type="button" class="chip-btn" data-pages="1">1장</button>
-                  <button type="button" class="chip-btn active" data-pages="2">2장</button>
-                  <button type="button" class="chip-btn" data-pages="4">4장</button>
-                  <button type="button" class="chip-btn" data-pages="6">6장</button>
-                </div>
-              </div>
-
-              <!-- Developmental Color Stage -->
+              <!-- Row 2: Color Stage -->
               <div class="control-group">
-                <label class="control-label">월령별 컬러 단계</label>
+                <label class="control-label">컬러 단계</label>
                 <div class="segmented-control segmented-3" id="fb-stage-group" role="group" aria-label="월령별 컬러 선택">
                   <button type="button" class="seg-btn active" data-stage="bw">흑백 (0~2개월)</button>
                   <button type="button" class="seg-btn" data-stage="red">흑백+레드</button>
@@ -1413,34 +1399,35 @@
                 </div>
               </div>
 
-              <!-- Grid Layout -->
-              <div class="control-group">
-                <label class="control-label">페이지 격자 레이아웃</label>
-                <div class="segmented-control segmented-3" id="fb-layout-group" role="group" aria-label="페이지 레이아웃 선택">
-                  <button type="button" class="seg-btn" data-layout="1">1×1 크게</button>
-                  <button type="button" class="seg-btn active" data-layout="4">2×2 보통</button>
-                  <button type="button" class="seg-btn" data-layout="9">3×3 작게</button>
+              <!-- Row 3: Grid Layout + Theme Dropdown -->
+              <div class="fb-row-2">
+                <div class="control-group">
+                  <label class="control-label">격자</label>
+                  <div class="segmented-control segmented-3" id="fb-layout-group" role="group" aria-label="페이지 레이아웃 선택">
+                    <button type="button" class="seg-btn" data-layout="1">1×1</button>
+                    <button type="button" class="seg-btn active" data-layout="4">2×2</button>
+                    <button type="button" class="seg-btn" data-layout="9">3×3</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <label class="control-label" for="fb-select-theme">일러스트 테마</label>
+                  <select id="fb-select-theme" class="select-input">
+                    <option value="theme-sheep" selected>붉은양띠 '27</option>
+                    <option value="theme-none">기본 기하학</option>
+                    <option value="theme-bear">테디베어</option>
+                    <option value="theme-paw">발자국</option>
+                    <option value="theme-nature">자연</option>
+                    <option value="theme-space">우주</option>
+                    <option value="theme-zoo">동물원</option>
+                  </select>
                 </div>
               </div>
 
-              <!-- Theme Selector Dropdown (7 Themes including '27 Red Sheep!) -->
-              <div class="control-group">
-                <label class="control-label" for="fb-select-theme">일러스트 테마</label>
-                <select id="fb-select-theme" class="select-input">
-                  <option value="theme-sheep" selected>붉은양띠 '27 (아기양 · 구름 · 별)</option>
-                  <option value="theme-none">기본 기하학 (과녁 · 나선 · 체크)</option>
-                  <option value="theme-bear">테디베어 (곰돌이 · 리본 · 꿀)</option>
-                  <option value="theme-paw">발자국 (발바닥 · 강아지 · 고양이)</option>
-                  <option value="theme-nature">자연 (해님 · 꽃 · 나비 · 무지개)</option>
-                  <option value="theme-space">우주 (로켓 · 행성 · 초승달)</option>
-                  <option value="theme-zoo">동물원 (판다 · 고래 · 사자 · 부엉이)</option>
-                </select>
-              </div>
-
-              <!-- Border & Paper Size (2-col) -->
-              <div class="two-col-inputs two-col-keep">
+              <!-- Row 4: Border + Paper Size -->
+              <div class="fb-row-2">
                 <div class="control-group">
-                  <label class="control-label" for="fb-select-border">테두리 모양</label>
+                  <label class="control-label" for="fb-select-border">테두리</label>
                   <select id="fb-select-border" class="select-input">
                     <option value="border-rounded" selected>둥근 모서리</option>
                     <option value="border-solid">기본 실선</option>
@@ -1450,37 +1437,33 @@
                   </select>
                 </div>
                 <div class="control-group">
-                  <label class="control-label" for="fb-select-paper">인쇄 용지 규격</label>
+                  <label class="control-label" for="fb-select-paper">인쇄 용지</label>
                   <select id="fb-select-paper" class="select-input">
-                    <option value="letter" selected>US Letter (미국 가정용)</option>
-                    <option value="a4">A4 (한국/표준)</option>
+                    <option value="letter" selected>US Letter</option>
+                    <option value="a4">A4</option>
                   </select>
                 </div>
               </div>
 
-              <!-- Smart Toggles -->
-              <div class="toggles-stack">
-                <label class="toggle-row">
+              <!-- Row 5: Compact Inline Toggles -->
+              <div class="fb-toggle-row-2">
+                <label class="toggle-row fb-mini-toggle">
                   <input type="checkbox" id="fb-invert-toggle" checked />
-                  <span class="toggle-text">
-                    <strong>교차 흑백 반전</strong>
-                  </span>
+                  <span class="toggle-text"><strong>교차 반전</strong></span>
                   <span class="toggle-track" aria-hidden="true"></span>
                 </label>
 
-                <label class="toggle-row">
+                <label class="toggle-row fb-mini-toggle">
                   <input type="checkbox" id="fb-cover-toggle" />
-                  <span class="toggle-text">
-                    <strong>표지 페이지 추가</strong>
-                  </span>
+                  <span class="toggle-text"><strong>표지 추가</strong></span>
                   <span class="toggle-track" aria-hidden="true"></span>
                 </label>
               </div>
 
-              <!-- Action Buttons -->
+              <!-- Row 6: Compact Action Buttons -->
               <div class="fb-action-grid">
                 <button type="button" class="btn-soft-sm fb-action-btn" id="fb-btn-shuffle">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="16 3 21 3 21 8"></polyline>
                     <line x1="4" y1="20" x2="21" y2="3"></line>
                     <polyline points="21 16 21 21 16 21"></polyline>
@@ -1490,22 +1473,22 @@
                   <span>패턴 섞기</span>
                 </button>
                 <button type="button" class="btn-soft-sm fb-action-btn fb-btn-viewer" id="fb-btn-viewer">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
                     <line x1="12" y1="18" x2="12.01" y2="18"></line>
                   </svg>
-                  <span>폰으로 바로 보기</span>
+                  <span>폰 보기</span>
                 </button>
                 <button type="button" class="btn-primary-sm fb-action-btn" id="fb-btn-download">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                     <polyline points="7 10 12 15 17 10"></polyline>
                     <line x1="12" y1="15" x2="12" y2="3"></line>
                   </svg>
-                  <span>PDF 다운로드</span>
+                  <span>PDF 저장</span>
                 </button>
                 <button type="button" class="btn-soft-sm fb-action-btn" id="fb-btn-print">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="6 9 6 2 18 2 18 9"></polyline>
                     <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
                     <rect x="6" y="14" width="12" height="8"></rect>
@@ -1515,17 +1498,25 @@
               </div>
             </div>
 
-            <!-- Right: Live Printable Preview -->
+            <!-- Live Printable Preview (Sticky at Top on Mobile!) -->
             <div class="fb-preview-col scroll-target" id="fb-preview-anchor">
               <div class="card fb-preview-card">
                 <div class="fb-preview-bar">
-                  <div>
+                  <div class="fb-preview-title-desktop">
                     <h3>미리보기</h3>
                     <p class="chart-subtitle" id="fb-preview-meta">US Letter · 총 2페이지 (2×2 격자)</p>
                   </div>
+
+                  <!-- Mobile Compact Page Stepper -->
+                  <div class="fb-mobile-pager" id="fb-mobile-pager">
+                    <button type="button" class="fb-pager-btn" id="fb-prev-page" aria-label="이전 페이지">‹</button>
+                    <span class="fb-pager-label" id="fb-page-indicator">1 / 2</span>
+                    <button type="button" class="fb-pager-btn" id="fb-next-page" aria-label="다음 페이지">›</button>
+                  </div>
+
                   <div class="segmented-control fb-tap-switch" id="fb-tap-mode" role="group" aria-label="카드 터치 동작 선택">
-                    <button type="button" class="seg-btn active" data-tap="cycle">터치: 그림 변경</button>
-                    <button type="button" class="seg-btn" data-tap="invert">터치: 흑백 반전</button>
+                    <button type="button" class="seg-btn active" data-tap="cycle">터치: 그림</button>
+                    <button type="button" class="seg-btn" data-tap="invert">터치: 반전</button>
                   </div>
                 </div>
 

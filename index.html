@@ -1352,7 +1352,7 @@
         <!-- Interactive Focus Book Maker Section -->
         <section id="fb-maker-section" class="section-block scroll-target" aria-label="초점책 만들기">
           <div class="calc-grid fb-maker-grid">
-            <!-- Compact Controls -->
+            <!-- Ultra-Compact Controls -->
             <div class="card calc-controls fb-controls-compact">
               <!-- Row 1: Mode + Page Count (or Baby Name) -->
               <div class="fb-row-2">
@@ -1389,27 +1389,29 @@
                 </div>
               </div>
 
-              <!-- Row 2: Color Stage -->
-              <div class="control-group">
-                <label class="control-label">컬러 단계</label>
-                <div class="segmented-control segmented-3" id="fb-stage-group" role="group" aria-label="월령별 컬러 선택">
-                  <button type="button" class="seg-btn active" data-stage="bw">흑백 (0~2개월)</button>
-                  <button type="button" class="seg-btn" data-stage="red">흑백+레드</button>
-                  <button type="button" class="seg-btn" data-stage="primary">원색 (3개월+)</button>
-                </div>
-              </div>
-
-              <!-- Row 3: Grid Layout + Theme Dropdown -->
+              <!-- Row 2: Color Stage + Grid Layout SIDE BY SIDE -->
               <div class="fb-row-2">
                 <div class="control-group">
-                  <label class="control-label">격자</label>
+                  <label class="control-label">컬러 단계</label>
+                  <div class="segmented-control segmented-3" id="fb-stage-group" role="group" aria-label="월령별 컬러 선택">
+                    <button type="button" class="seg-btn active" data-stage="bw">흑백</button>
+                    <button type="button" class="seg-btn" data-stage="red">+레드</button>
+                    <button type="button" class="seg-btn" data-stage="primary">원색</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <label class="control-label">격자 레이아웃</label>
                   <div class="segmented-control segmented-3" id="fb-layout-group" role="group" aria-label="페이지 레이아웃 선택">
                     <button type="button" class="seg-btn" data-layout="1">1×1</button>
                     <button type="button" class="seg-btn active" data-layout="4">2×2</button>
                     <button type="button" class="seg-btn" data-layout="9">3×3</button>
                   </div>
                 </div>
+              </div>
 
+              <!-- Row 3: Theme + Border + Paper Size in 1 Compact 3-Col Row -->
+              <div class="fb-row-3">
                 <div class="control-group">
                   <label class="control-label" for="fb-select-theme">일러스트 테마</label>
                   <select id="fb-select-theme" class="select-input">
@@ -1422,30 +1424,28 @@
                     <option value="theme-zoo">동물원</option>
                   </select>
                 </div>
-              </div>
 
-              <!-- Row 4: Border + Paper Size -->
-              <div class="fb-row-2">
                 <div class="control-group">
                   <label class="control-label" for="fb-select-border">테두리</label>
                   <select id="fb-select-border" class="select-input">
                     <option value="border-rounded" selected>둥근 모서리</option>
                     <option value="border-solid">기본 실선</option>
                     <option value="border-dashed">자르기 파선</option>
-                    <option value="border-double">이중 테두리</option>
-                    <option value="border-dotted">점선 테두리</option>
+                    <option value="border-double">이중선</option>
+                    <option value="border-dotted">점선</option>
                   </select>
                 </div>
+
                 <div class="control-group">
-                  <label class="control-label" for="fb-select-paper">인쇄 용지</label>
+                  <label class="control-label" for="fb-select-paper">용지</label>
                   <select id="fb-select-paper" class="select-input">
-                    <option value="letter" selected>US Letter</option>
+                    <option value="letter" selected>Letter</option>
                     <option value="a4">A4</option>
                   </select>
                 </div>
               </div>
 
-              <!-- Row 5: Compact Inline Toggles -->
+              <!-- Row 4: Compact Inline Toggles -->
               <div class="fb-toggle-row-2">
                 <label class="toggle-row fb-mini-toggle">
                   <input type="checkbox" id="fb-invert-toggle" checked />
@@ -1460,40 +1460,40 @@
                 </label>
               </div>
 
-              <!-- Row 6: Compact Action Buttons -->
+              <!-- Row 5: Single-Row 4 Action Buttons -->
               <div class="fb-action-grid">
                 <button type="button" class="btn-soft-sm fb-action-btn" id="fb-btn-shuffle">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="16 3 21 3 21 8"></polyline>
                     <line x1="4" y1="20" x2="21" y2="3"></line>
                     <polyline points="21 16 21 21 16 21"></polyline>
                     <line x1="15" y1="15" x2="21" y2="21"></line>
                     <line x1="4" y1="4" x2="9" y2="9"></line>
                   </svg>
-                  <span>패턴 섞기</span>
+                  <span>섞기</span>
                 </button>
                 <button type="button" class="btn-soft-sm fb-action-btn fb-btn-viewer" id="fb-btn-viewer">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
                     <line x1="12" y1="18" x2="12.01" y2="18"></line>
                   </svg>
                   <span>폰 보기</span>
                 </button>
                 <button type="button" class="btn-primary-sm fb-action-btn" id="fb-btn-download">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                     <polyline points="7 10 12 15 17 10"></polyline>
                     <line x1="12" y1="15" x2="12" y2="3"></line>
                   </svg>
-                  <span>PDF 저장</span>
+                  <span>PDF</span>
                 </button>
                 <button type="button" class="btn-soft-sm fb-action-btn" id="fb-btn-print">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="6 9 6 2 18 2 18 9"></polyline>
                     <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
                     <rect x="6" y="14" width="12" height="8"></rect>
                   </svg>
-                  <span>바로 인쇄</span>
+                  <span>인쇄</span>
                 </button>
               </div>
             </div>

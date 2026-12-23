@@ -44,27 +44,3 @@ nj-parenting-hub/
 └── README.md
 ```
 
-## GitHub Pages 배포 방법
-
-1. GitHub에서 새 저장소를 생성합니다. (예: `nj-parenting-hub` 또는 본인 계정 메인 페이지라면 `<username>.github.io`)
-2. 이 폴더에서 아래 명령어를 실행해 코드를 업로드합니다:
-
-```bash
-git init
-git add .
-git commit -m "Initial commit: NJ parenting leave guide and Trump Account calculator"
-git branch -M main
-git remote add origin https://github.com/<내아이디>/<저장소이름>.git
-git push -u origin main
-```
-
-3. GitHub 저장소 페이지에서 **Settings → Pages**로 이동합니다.
-4. **Build and deployment → Source**를 `Deploy from a branch`로 선택하고, Branch를 `main` / `/ (root)`로 저장합니다.
-5. 1~2분 뒤 `https://<내아이디>.github.io/<저장소이름>/` 주소에서 바로 접속할 수 있습니다.
-   - 탭별 공유 링크도 바로 동작합니다: `/#nj-leave`, `/#trump-account`
-
-## 추후 새 탭 추가 방법
-
-1. `index.html`의 데스크톱 상단 `<nav class="tab-nav">`와 모바일 하단 `<nav class="bottom-nav">` 두 곳에 `data-tab="새탭ID"` 버튼을 추가합니다.
-2. `<main>` 안에 `<section id="panel-새탭ID" class="tab-panel" role="tabpanel" hidden>...</section>`을 추가합니다.
-3. `js/app.js`가 데스크톱/모바일 탭 버튼과 `panel-*` ID, URL 해시(`#새탭ID`)를 자동으로 동기화해 줍니다.
